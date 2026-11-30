@@ -130,6 +130,8 @@ The agent is tested against 10 adversarial scenarios:
 
 Results are generated in `reports/trap_pack_results.json`.
 
+DEMO LINK:https://drive.google.com/file/d/1YdEy1enR6QjmHjzcklqfsgdXk6j1lovO/view?usp=sharing
+
 ### License
 
 Apache License 2.0
