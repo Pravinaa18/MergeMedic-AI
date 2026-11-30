@@ -1,0 +1,12 @@
+MergeMedic AI - Frontend URL fix
+
+Changes made:
+- frontend/app.js: corrected the Settings health request from /api/api/health to /api/health.
+- frontend/app.js: corrected the dashboard request from /api/api/dashboard to /api/dashboard.
+- frontend/app.js: corrected the trap-pack request from /api/api/trap-pack/results to /api/trap-pack/results.
+
+The uploaded app.js already contained the line-282 color string correction and global onclick handler exports, so those were preserved.
+
+Validation:
+- Node.js syntax check: passed.
+- Python tests could not be rerun in this environment because timeout-decorator is not installed here. It is listed in requirements.txt, so install project requirements in the user's local virtual environment before running tests.

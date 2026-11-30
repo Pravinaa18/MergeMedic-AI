@@ -1,0 +1,44 @@
+"""
+MergeMedic AI - Docker Compose
+
+Docker Compose configuration for the MergeMedic AI application.
+"""
+
+version: "3.8"
+
+services:
+  backend:
+    build: .
+    container_name: mergemedic-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+      - ./data:/app/data:cached
+    environment:
+      - AI_PROVIDER=${AI_PROVIDER:-mock}
+      - DATABASE_URL=${DATABASE_URL:-sqlite:///./mergemedic.db}
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://localhost:11434}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-qwen2.5-coder:3b}
+      - GITHUB_TOKEN=${GITHUB_TOKEN:-}
+      - MAX_REPAIR_ATTEMPTS=${MAX_REPAIR_ATTEMPTS:-2}
+      - EXECUTION_TIMEOUT_SECONDS=${EXECUTION_TIMEOUT_SECONDS:-60}
+      - SANDBOX_ENABLED=${SANDBOX_ENABLED:-true}
+      - ENABLE_PROMPT_INJECTION_DEFENSE=${ENABLE_PROMPT_INJECTION_DEFENSE:-true}
+    env_file:
+      - .env.example
+    depends_on:
+      - optional_ollama
+    # Network disabled by default for security
+    # network_mode: none
+
+  optional_ollama:
+    image: ollama/ollama:latest
+    container_name: optional-ollama
+    volumes:
+      - ollama_models:/root/.ollama
+    # Only start if Ollama is available
+    # command: ["ollama", "serve"]
+
+volumes:
+  ollama_models:

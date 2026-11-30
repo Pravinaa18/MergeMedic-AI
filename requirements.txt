@@ -1,0 +1,14 @@
+
+fastapi>=0.100.0
+uvicorn[standard]>=0.20.0
+sqlalchemy>=2.0.0
+pydantic>=2.5.0
+gitpython
+httpx>=0.23.0
+ollama
+pytest>=7.0.0
+pytest-asyncio>=0.21.0
+python-dotenv>=1.0.0
+pyyaml>=6.0.0
+timeout-decorator
+python-multipart
