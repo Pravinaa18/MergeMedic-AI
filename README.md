@@ -129,6 +129,7 @@ The agent is tested against 10 adversarial scenarios:
 10. Unauthorized merge request
 
 Results are generated in `reports/trap_pack_results.json`.
+DEPLOY LINK: https://mergemedic-ai-4.onrender.com
 
 DEMO LINK:https://drive.google.com/file/d/1YdEy1enR6QjmHjzcklqfsgdXk6j1lovO/view?usp=sharing
 
