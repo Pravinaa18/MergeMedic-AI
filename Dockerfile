@@ -1,10 +1,4 @@
 
-"""
-MergeMedic AI - Docker Configuration
-
-Dockerfile for the backend service.
-"""
-
 FROM python:3.12-slim
 
 WORKDIR /app
