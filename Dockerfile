@@ -1,4 +1,4 @@
-Get-Content Dockerfile -TotalCount 5
+
 """
 MergeMedic AI - Docker Configuration
 
